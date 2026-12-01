@@ -14,19 +14,21 @@ export function renderResult(result: FuelResult): void {
 }
 
 export function renderHints(norms: FuelNorms): void {
+    const text: Record<string, string> = {
+        city: `Расход в городе: ${norms.city} л / 100 км`,
+        highway: `Расход на трассе: ${norms.highway} л / 100 км`,
+        fridge: `Потребление холодильника: ${norms.fridge} л / час`,
+        extra: `Расход: ${norms.extra} л / час`,
+    };
+
     document.querySelectorAll<HTMLElement>("[data-hint]").forEach((el) => {
         const kind = el.dataset.hint;
-        if (kind === "city")
-            el.innerHTML = `<i>ℹ️</i> Расход в городе: ${norms.city} л / 100 км`;
-        if (kind === "highway")
-            el.innerHTML = `<i>ℹ️</i> Расход на трассе: ${norms.highway} л / 100 км`;
-        if (kind === "fridge")
-            el.innerHTML = `<i>ℹ️</i> Потребление холодильника: ${norms.fridge} л / час`;
-        if (kind === "extra")
-            el.innerHTML = `<i>ℹ️</i> Расход: ${norms.extra} л / час`;
+        const target = el.querySelector<HTMLElement>("[data-hint-text]");
+        if (target && kind && text[kind]) {
+            target.textContent = text[kind];
+        }
     });
 }
-
 export function renderSeasonButtons(active: string): void {
     document
         .querySelectorAll<HTMLButtonElement>(".season-btn")

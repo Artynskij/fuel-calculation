@@ -48,8 +48,9 @@
                         min="0"
                         placeholder="км по городу"
                     />
+                    <div class="input-hint" data-hint="city"></div>
                     <div class="input-hint" data-hint="city">
-                        <i>ℹ️</i> Расход в городе: 13.2 л / 100 км
+                        <i>ℹ️</i> <span data-hint-text></span>
                     </div>
                 </div>
 
@@ -65,7 +66,7 @@
                         placeholder="км по трассе"
                     />
                     <div class="input-hint" data-hint="highway">
-                        <i>ℹ️</i> Расход на трассе: 11.3 л / 100 км
+                        <i>ℹ️</i> <span data-hint-text></span>
                     </div>
                 </div>
 
@@ -81,13 +82,13 @@
                         placeholder="часы работы"
                     />
                     <div class="input-hint" data-hint="fridge">
-                        <i>ℹ️</i> Потребление холодильника: 1.2 л / час
+                        <i>ℹ️</i> <span data-hint-text></span>
                     </div>
                 </div>
 
                 <!-- Прочее -->
                 <div class="input-group" id="extraGroup">
-                    <label><i>🔧</i> Прочее (часы)</label>
+                    <label><i>🔧</i> Простой (часы)</label>
                     <input
                         type="number"
                         id="extraHours"
@@ -97,7 +98,7 @@
                         placeholder="часы работы"
                     />
                     <div class="input-hint" data-hint="extra">
-                        <i>ℹ️</i> Расход: 0.8 л / час
+                        <i>ℹ️</i> <span data-hint-text></span>
                     </div>
                 </div>
 
