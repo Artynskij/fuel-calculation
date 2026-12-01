@@ -18,16 +18,22 @@ export function calculateFuel(input: FuelInput, norms: FuelNorms): FuelResult {
         0,
         Number.isFinite(input.fridgeHours) ? input.fridgeHours : 0,
     );
+    const extraHours = Math.max(
+        0,
+        Number.isFinite(input.extraHours) ? input.extraHours : 0,
+    );
 
     const cityFuel = fuelForDistance(cityKm, norms.city);
     const highwayFuel = fuelForDistance(highwayKm, norms.highway);
     const fridgeFuel = fridgeHours * norms.fridge;
+    const extraFuel = extraHours * norms.extra;
 
     return {
         cityFuel,
         highwayFuel,
         fridgeFuel,
-        totalFuel: cityFuel + highwayFuel + fridgeFuel,
+        extraFuel,
+        totalFuel: cityFuel + highwayFuel + fridgeFuel + extraFuel,
         totalKm: cityKm + highwayKm,
     };
 }

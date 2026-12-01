@@ -23,7 +23,7 @@ describe("fuelForDistance", () => {
 describe("calculateFuel", () => {
     it("100 город + 100 трасса + 2ч холодильник (лето)", () => {
         const res = calculateFuel(
-            { cityKm: 100, highwayKm: 100, fridgeHours: 2 },
+            { cityKm: 100, highwayKm: 100, fridgeHours: 2, extraHours: 0 },
             NORMS.summer,
         );
         expect(res.cityFuel).toBeCloseTo(13.2);
@@ -35,7 +35,7 @@ describe("calculateFuel", () => {
 
     it("все нули → все нули", () => {
         const res = calculateFuel(
-            { cityKm: 0, highwayKm: 0, fridgeHours: 0 },
+            { cityKm: 0, highwayKm: 0, fridgeHours: 0, extraHours: 0 },
             NORMS.summer,
         );
         expect(res.totalFuel).toBe(0);
@@ -44,7 +44,7 @@ describe("calculateFuel", () => {
 
     it("отрицательные значения обнуляются", () => {
         const res = calculateFuel(
-            { cityKm: -50, highwayKm: -10, fridgeHours: -1 },
+            { cityKm: -50, highwayKm: -10, fridgeHours: -1, extraHours: 0 },
             NORMS.summer,
         );
         expect(res.totalFuel).toBe(0);
