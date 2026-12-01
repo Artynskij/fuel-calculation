@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, user-scalable=yes"
+        />
+        <title>Топливный калькулятор | Расход топлива</title>
+        <link rel="stylesheet" href="/src/styles/base.css" />
+        <link rel="stylesheet" href="/src/styles/main.css" />
+        <link rel="stylesheet" href="/src/styles/components.css" />
+    </head>
+    <body>
+        <div class="fuel-card">
+            <div class="card-header">
+                <h3><i>⛽</i> Расход топлива</h3>
+            </div>
+            <div class="card-body">
+                <!-- 1-й инпут: город, км -->
+                <div class="input-group">
+                    <label><i>📍</i> Город (км)</label>
+                    <input
+                        type="number"
+                        id="cityKm"
+                        value="0"
+                        step="1"
+                        min="0"
+                        placeholder="км по городу"
+                    />
+                    <div class="input-hint">
+                        <i>ℹ️</i> Расход в городе: 13.2 л / 100 км
+                    </div>
+                </div>
+
+                <!-- 2-й инпут: трасса, км -->
+                <div class="input-group">
+                    <label><i>🛣️</i> Трасса (км)</label>
+                    <input
+                        type="number"
+                        id="highwayKm"
+                        value="0"
+                        step="1"
+                        min="0"
+                        placeholder="км по трассе"
+                    />
+                    <div class="input-hint">
+                        <i>ℹ️</i> Расход на трассе: 11.3 л / 100 км
+                    </div>
+                </div>
+
+                <!-- 3-й инпут: холодильник, часы -->
+                <div class="input-group">
+                    <label><i>❄️</i> Холодильник (часы)</label>
+                    <input
+                        type="number"
+                        id="fridgeHours"
+                        value="0"
+                        step="0.5"
+                        min="0"
+                        placeholder="часы работы"
+                    />
+                    <div class="input-hint">
+                        <i>ℹ️</i> Потребление холодильника: 1.2 л / час
+                    </div>
+                </div>
+
+                <!-- Блок с результатами — обновляется мгновенно -->
+                <div class="results-panel" id="resultsPanel">
+                    <div
+                        class="result-item total-fuel main-result"
+                        style="
+                            margin-top: 8px;
+                            background: #eef2f7;
+                            border-radius: 1rem;
+                            padding: 0.5rem 0.7rem;
+                        "
+                    >
+                        <div class="result-label"><i>⛽</i> ИТОГО Л:</div>
+                        <div class="result-value" id="totalFuel">
+                            0.00 <span style="font-size: 0.8rem">литров</span>
+                        </div>
+                        <div class="result-label"><i>🚙</i> ИТОГО КМ:</div>
+                        <div class="result-value" id="totalKm">
+                            0.00 <span style="font-size: 0.8rem">км</span>
+                        </div>
+                    </div>
+
+                    <div class="buttons-area">
+                        <button class="btn-reset" id="resetBtn">
+                            <i>⟳</i> Сбросить все
+                        </button>
+                        <button
+                            class="btn-reset"
+                            id="saveToStorageBtn"
+                            style="
+                                background: #1a2a3a;
+                                color: white;
+                                border: none;
+                            "
+                        >
+                            💾 Сохранить данные
+                        </button>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label"><i>🏙️</i> Город:</div>
+                        <div class="result-value" id="cityFuel">
+                            0.00 <span style="font-size: 0.8rem">л</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label"><i>🛣️</i> Трасса:</div>
+                        <div class="result-value" id="highwayFuel">
+                            0.00 <span style="font-size: 0.8rem">л</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label"><i>🧊</i> Холодильник:</div>
+                        <div class="result-value" id="fridgeFuel">
+                            0.00 <span style="font-size: 0.8rem">л</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Маленькая кнопка сброса (удобно обнулить инпуты) -->
+
+                <div class="note">
+                    <span><i>⚡</i> Расходы считаются мгновенно</span>
+                    <span
+                        ><i>📊</i> Город: 13.2л/100км · Трасса:
+                        11.3л/100км</span
+                    >
+                    <span><i>❄️</i> Холодильник: 1.2 л/час</span>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
