@@ -1,38 +1,29 @@
 import type { FuelResult, FuelNorms } from "../types";
 
-const UNIT_L = " л";
-const UNIT_LITERS = " литров";
-const UNIT_KM = " км";
-
-function setValue(el: HTMLElement, value: number, unit: string): void {
-    el.textContent = value.toFixed(2) + unit;
+function setValue(el: HTMLElement | null, value: number, unit: string): void {
+    if (el) el.textContent = value.toFixed(2) + unit;
 }
 
 export function renderResult(result: FuelResult): void {
-    setValue(document.getElementById("cityFuel")!, result.cityFuel, UNIT_L);
-    setValue(
-        document.getElementById("highwayFuel")!,
-        result.highwayFuel,
-        UNIT_L,
-    );
-    setValue(document.getElementById("fridgeFuel")!, result.fridgeFuel, UNIT_L);
-    setValue(
-        document.getElementById("totalFuel")!,
-        result.totalFuel,
-        UNIT_LITERS,
-    );
-    setValue(document.getElementById("totalKm")!, result.totalKm, UNIT_KM);
+    setValue(document.getElementById("cityFuel"), result.cityFuel, " л");
+    setValue(document.getElementById("highwayFuel"), result.highwayFuel, " л");
+    setValue(document.getElementById("fridgeFuel"), result.fridgeFuel, " л");
+    setValue(document.getElementById("extraFuel"), result.extraFuel, " л");
+    setValue(document.getElementById("totalFuel"), result.totalFuel, " литров");
+    setValue(document.getElementById("totalKm"), result.totalKm, " км");
 }
 
 export function renderHints(norms: FuelNorms): void {
     document.querySelectorAll<HTMLElement>("[data-hint]").forEach((el) => {
         const kind = el.dataset.hint;
         if (kind === "city")
-            el.textContent = `ℹ️ Расход в городе: ${norms.city} л / 100 км`;
+            el.innerHTML = `<i>ℹ️</i> Расход в городе: ${norms.city} л / 100 км`;
         if (kind === "highway")
-            el.textContent = `ℹ️ Расход на трассе: ${norms.highway} л / 100 км`;
+            el.innerHTML = `<i>ℹ️</i> Расход на трассе: ${norms.highway} л / 100 км`;
         if (kind === "fridge")
-            el.textContent = `ℹ️ Потребление холодильника: ${norms.fridge} л / час`;
+            el.innerHTML = `<i>ℹ️</i> Потребление холодильника: ${norms.fridge} л / час`;
+        if (kind === "extra")
+            el.innerHTML = `<i>ℹ️</i> Расход: ${norms.extra} л / час`;
     });
 }
 
