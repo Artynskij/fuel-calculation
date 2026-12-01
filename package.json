@@ -16,7 +16,8 @@
         "preview": "vite preview",
         "test": "vitest",
         "test:run": "vitest run",
-        "test:coverage": "vitest run --coverage"
+        "test:coverage": "vitest run --coverage",
+        "deploy": "npm run build && gh-pages -d dist"
     },
     "dependencies": {
         "assertion-error": "^2.0.1",
