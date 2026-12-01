@@ -6,6 +6,17 @@
             name="viewport"
             content="width=device-width, initial-scale=1.0, user-scalable=yes"
         />
+        <meta name="theme-color" content="#1a2a3a" />
+        <meta
+            name="theme-color"
+            content="#1a2a3a"
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content="#0f1a24"
+            media="(prefers-color-scheme: dark)"
+        />
         <title>Топливный калькулятор | Расход топлива</title>
         <link rel="stylesheet" href="/src/styles/base.css" />
         <link rel="stylesheet" href="/src/styles/components.css" />
@@ -47,6 +58,8 @@
                         step="1"
                         min="0"
                         placeholder="км по городу"
+                        inputmode="decimal"
+                        autocomplete="off"
                     />
                     <div class="input-hint" data-hint="city"></div>
                     <div class="input-hint" data-hint="city">
@@ -64,6 +77,8 @@
                         step="1"
                         min="0"
                         placeholder="км по трассе"
+                        inputmode="decimal"
+                        autocomplete="off"
                     />
                     <div class="input-hint" data-hint="highway">
                         <i>ℹ️</i> <span data-hint-text></span>
@@ -80,6 +95,8 @@
                         step="0.5"
                         min="0"
                         placeholder="часы работы"
+                        inputmode="decimal"
+                        autocomplete="off"
                     />
                     <div class="input-hint" data-hint="fridge">
                         <i>ℹ️</i> <span data-hint-text></span>
@@ -96,6 +113,8 @@
                         step="0.5"
                         min="0"
                         placeholder="часы работы"
+                        inputmode="decimal"
+                        autocomplete="off"
                     />
                     <div class="input-hint" data-hint="extra">
                         <i>ℹ️</i> <span data-hint-text></span>

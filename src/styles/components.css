@@ -323,3 +323,107 @@
         opacity: 1;
     }
 }
+/* спиннеры number-инпутов — скрыть (Samsung Internet, Firefox Android) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* тач-цели ≥48px (Material Design) */
+.season-btn {
+    min-height: 48px;
+    white-space: nowrap;
+    font-size: 1rem;
+    touch-action: manipulation;
+}
+
+.btn-reset {
+    min-height: 48px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    touch-action: manipulation;
+}
+
+/* мобильная адаптация */
+@media (max-width: 450px) {
+    body {
+        padding: 0.75rem;
+        align-items: flex-start;
+    }
+
+    .fuel-card {
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.2);
+    }
+
+    .fuel-card:hover {
+        transform: none; /* на тач hover залипает */
+    }
+
+    .card-header {
+        padding: 1.2rem 1.2rem;
+    }
+
+    .card-body {
+        padding: 1.2rem;
+    }
+
+    .input-group {
+        margin-bottom: 1.4rem;
+    }
+
+    .input-group input {
+        padding: 0.95rem 1rem;
+        font-size: 1.05rem;
+    }
+
+    .result-value {
+        font-size: 1.15rem;
+        padding: 0.25rem 0.7rem;
+    }
+
+    .total-fuel .result-value {
+        font-size: 1.4rem;
+    }
+
+    .buttons-area {
+        gap: 0.5rem;
+    }
+
+    .btn-reset {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .note {
+        font-size: 0.65rem;
+        gap: 0.6rem;
+    }
+
+    /* тосты — на всю ширину снизу + safe-area для жестов/выреза */
+    .toast-notification {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .toast {
+        border-radius: 1rem;
+        text-align: center;
+    }
+}
+
+/* если кнопки не влезают в ряд на очень узком экране */
+@media (max-width: 380px) {
+    .buttons-area {
+        flex-direction: column;
+    }
+    .btn-reset {
+        width: 100%;
+    }
+}
